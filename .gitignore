@@ -1,0 +1,45 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+
+# --- Virtual environment ---
+venv/
+env/
+ENV/
+.venv/
+
+# --- Dataset (auto-downloaded by torchvision, large, regeneratable) ---
+data/
+*.tar.gz
+
+# --- Trained model checkpoints (large binary files, regeneratable) ---
+models/
+*.pt
+*.pth
+*.ckpt
+
+# --- OS / editor junk ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Jupyter (if you ever add notebooks) ---
+.ipynb_checkpoints/
+
+# --- Generated environment test sets (large tensors, regeneratable) ---
+results/env_clean.pt
+results/env_degraded.pt
+results/raw_outputs_clean.pt
+results/raw_outputs_degraded.pt
+
+# NOTE: CSV result files (profile_*.csv, dependence_*.csv,
+# optimal_cascades_summary.csv, perturbation_flip_analysis.csv,
+# env_detector_comparison.csv, final_strategy_comparison.csv) are
+# intentionally NOT ignored -- these are small and are your actual
+# experimental findings, so they should be committed and visible in the repo.

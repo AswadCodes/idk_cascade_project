@@ -1,0 +1,20 @@
+# WHAT THIS FILE IS:
+# Measurements of how well each classifier performs on DEGRADED images (dark, noisy, blurry – simulating night or fog).
+#
+# COLUMNS: same as profile_clean.csv
+#
+# WHAT IT SHOWS (for degraded images):
+# - ALL classifiers become terrible. Success probability (P_i) drops to about 1% (0.009‑0.015).
+# - When they do return a class, they are almost always wrong (precision ~2‑4%).
+# - Execution times stay similar or increase slightly.
+# - Bottom line: in bad conditions, classifiers almost always say "I don't know". Running many of them just wastes time.
+
+
+
+
+
+classifier,C_i_ms,P_i,return_rate,precision_given_return
+tinycnn,0.4057,0.0093,0.2116,0.04395
+resnet18,2.5503,0.0131,0.5498,0.02383
+resnet34,5.2768,0.0149,0.6211,0.02399
+resnet50,8.2938,0.0113,0.3617,0.03124

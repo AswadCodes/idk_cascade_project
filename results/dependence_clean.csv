@@ -1,0 +1,30 @@
+# WHAT THIS FILE IS:
+# Shows how two classifiers relate to each other when used in a cascade, under NORMAL conditions.
+# It answers the question: "If the first classifier says 'I don't know', what is the chance the second one will succeed?"
+#
+# COLUMNS:
+# - classifier_A        : the classifier that runs first
+# - classifier_B        : the classifier that runs after A
+# - P_A, P_B            : individual success probabilities (same as in profile_clean)
+# - P_both_succeed      : probability that both succeed on the same input
+# - P_B_given_A_fails   : (MOST IMPORTANT) chance B succeeds given that A failed (said IDK)
+#
+# WHAT IT SHOWS (normal conditions):
+# - Example: tinycnn fails → ResNet18 still has a 53% chance to succeed (P_B_given_A_fails = 0.533).
+# - That is still high (though slightly lower than B's normal 65%).
+# - This means cascades work well: if the fast one fails, the next one can still rescue many cases.
+
+
+
+
+
+
+
+
+classifier_A,classifier_B,P_A,P_B,P_both_succeed,P_B_given_A_fails
+tinycnn,resnet18,0.28,0.6484,0.2649,0.53264
+tinycnn,resnet34,0.28,0.6414,0.2647,0.52319
+tinycnn,resnet50,0.28,0.5111,0.256,0.35431
+resnet18,resnet34,0.6484,0.6414,0.5788,0.17804
+resnet18,resnet50,0.6484,0.5111,0.4773,0.09613
+resnet34,resnet50,0.6414,0.5111,0.4782,0.09175
